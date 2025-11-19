@@ -1,0 +1,35 @@
+[Unit]
+Description=Camera Node Service
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/camera-node
+# Environment variables (customize as needed)
+Environment="DATA_PATH=/home/pi/data"
+Environment="NODE_ID=camera_node"
+Environment="API_PORT=8080"
+Environment="VIDEO_WIDTH=1296"
+Environment="VIDEO_HEIGHT=972"
+Environment="VIDEO_BITRATE=3000000"
+Environment="MIN_SPACE_MB=500"
+Environment="STOP_TIMEOUT=5"
+ExecStart=/usr/local/bin/camera-node
+# Restart on failure
+Restart=on-failure
+RestartSec=10
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=camera-node
+# Security (optional hardening)
+# ProtectSystem=strict
+# ReadWritePaths=/home/pi/data
+# NoNewPrivileges=true
+# PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+

@@ -1,0 +1,18 @@
+# Build artifacts
+build/
+*.o
+*.d
+
+# Test data and logs
+test_data/
+*.log
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# System files
+Thumbs.db
+
