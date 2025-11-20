@@ -18,7 +18,7 @@ fi
 
 # Check if camera is enabled
 echo -e "${YELLOW}Checking camera...${NC}"
-if ! libcamera-hello --list-cameras 2>/dev/null | grep -q "Available cameras"; then
+if ! rpicam-hello --list-cameras 2>/dev/null | grep -q "Available cameras"; then
     echo -e "${RED}Camera not detected!${NC}"
     echo "Please enable camera in raspi-config and reboot"
     exit 1
